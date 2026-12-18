@@ -19,11 +19,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 13h 17 | 1 | R1 | `eeda524` | ne rien enter dans les champ dates: Dates invalides| |
-| 2 | 18/12 13h 24 | 1 | R1 | `eeda524` | mettre la date d'arriver au 17: lla date ne doit pas etre dans le passer| |
+| 2 | 18/12 13h 24 | 1 | R1 | `eeda524` | mettre la date d'arriver au 19: la date d'arriver ne doit pas etre dans le futur| erreur hors sujet |
 | 3 | 18/12 13h 37 | 1 | R1 | `eeda524` | mettre la date d'arriver au apres la date de depart: la date de peart doit etre apres la date d'arrivee|  |
 | 4 | 18/12 13h 37 | 1 | R3 | `eeda524` | mettre 1 adulte et 4 enfant sur un bungalow de capacite 2: capacite depasse| |
-| 4 | 18/12 13h 38 | 1 | R4 | `eeda524` | mettre adulte sur 0: il faut au moins un adultes, mettre la date de depart a 24 fevrier 2027: 30 nuit maximum | |
-| 4 | 18/12 13h 40 | 1 | R4 | `eeda524` | mettre 1 adulte et 4 enfant sur un bungalow de capacite 2: capacite depasse| |
+| 5 | 18/12 13h 38 | 1 | R4 | `eeda524` | mettre adulte sur 0: il faut au moins un adultes, mettre la date de depart a 24 fevrier 2027: 30 nuit maximum | |
+| 6 | 18/12 13h  54| 1 | R4 | `14684d4` | mettre la date au 17: la date d'arriver ne doit pas etre dans le passer| |
+| 7 | 18/12 13h 54 | 1 | R4 | `14684d4` | | |
 
 ## Relectures croisées
 
