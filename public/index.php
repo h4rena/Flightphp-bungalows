@@ -82,5 +82,33 @@ Flight::route('GET /', fn () => page());
 
  });
 //  Flight::route('POST /reserver', reserver());
+
+    Flight::route('POST /reserver', function (): void {
+        $d = demande();
+        $jour = jourDuFormulaire();
+
+        try {
+            $r = Reservation::reserver(Base::ouvrir(), $d, $jour);
+            $ar = fn (int $n): string => number_format($n, 0, ',', ' ') . ' Ar';
+            page([
+                'saisie' => $d,
+                'jour' => $jour,
+                'message' => [
+                    'type' => 'ok',
+                    'texte' => "Réservation n°{$r['id']} enregistrée. Acompte versé : " . $ar($r['acompte']) . '.',
+                ],
+            ]);
+        } catch (Throwable $e) {
+            page([
+                'saisie' => $d,
+                'jour' => $jour,
+                'message' => ['type' => 'erreur', 'texte' => $e->getMessage()],
+            ]);
+        }
+    });
 //  Flight::route('POST /annuler/@id', annuler());
+
+
+
+
 Flight::start();

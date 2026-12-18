@@ -14,7 +14,7 @@
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
-Verificateur.php -- contient les fonctions de verifications de r1->r4
+Verificateur.php -> contient les fonctions de verifications de r1->r4
 
 ## Cas limites repérés (au moins 5)
 

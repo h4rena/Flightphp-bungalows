@@ -15,6 +15,7 @@ final class Verificateur
         $arrivee = Dates::lire($d['arrivee']);
         $depart = Dates::lire($d['depart']);
         $erreurs = [];
+        $nbNuits = Dates::ecartJours($d['arrivee'], $d['depart']);
 
         if ($arrivee === null || $depart === null) {
             return ['Dates invalides'];
@@ -55,6 +56,11 @@ final class Verificateur
 
         if (self::occupe($db, (int) $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Bungalow indisponible sur cette période.';
+        }
+
+        $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+        if ($nbNuits < Tarif::dureeMinimale($nuits)) {
+            $erreurs[] = 'Séjour trop court pour cette période.';
         }
 
         return $erreurs;
