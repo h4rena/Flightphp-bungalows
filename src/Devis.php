@@ -1,21 +1,42 @@
 <?php
+declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Devis
 {
-    
-    public static function calculer(int $prixBase, string $arrivee, string $depart, int $nbAdultes,int $nbSejoursTermines,string $dateDuJour): array {
+    public static function calculer(PDO $db, array $d, string $jour): array
+    {
+        
+        $erreurs = Verificateur::erreurs($db, $d, $jour);
 
-        $nuits = Dates::nuits($arrivee, $depart);
+        if ($erreurs !== []) {
+            return [
+                'reservable' => false,
+                'erreurs' => $erreurs,
+                'detail' => [],
+                'lignes' => [],
+            ];
+        }
+
+        $bungalow = Verificateur::findBungalowsById(
+            $db,
+            (int) $d['id_bungalow']
+        );
+
+        $prixBase = (int) $bungalow['prix_base'];
+
+        $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+        $nbNuits = count($nuits);
 
         $dureeMinimale = Tarif::dureeMinimale($nuits);
-        $nbNuits = count($nuits);
 
         if ($nbNuits < $dureeMinimale) {
             return [
                 'reservable' => false,
-                'errors' => [
+                'erreurs' => [
                     "La durée minimale est de $dureeMinimale nuit(s)."
                 ],
                 'detail' => [],
@@ -25,7 +46,11 @@ final class Devis
             ];
         }
 
-        $calculNuits = Tarif::detailNuits($prixBase,$arrivee,$depart);
+        $calculNuits = Tarif::detailNuits(
+            $prixBase,
+            $d['arrivee'],
+            $d['depart']
+        );
 
         $detail = $calculNuits['detail'];
         $sousTotal = $calculNuits['sousTotal'];
@@ -33,20 +58,49 @@ final class Devis
 
         $remiseDuree = Tarif::remiseDuree($nbNuits);
 
-        $remiseFidelite = Tarif::remiseFidelite($nbSejoursTermines,$hauteSaison);
+        $sql = "
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+              AND statut = 'CONFIRMEE'
+              AND depart <= :jour
+        ";
 
-        $remise = Tarif::meilleureRemise( $remiseDuree,$remiseFidelite,$sousTotal);
+        $stmt = $db->prepare($sql);
+        $stmt->execute([
+            'email' => $d['email'],
+            'jour' => $jour,
+        ]);
+
+        $nbSejoursTermines = (int) $stmt->fetchColumn();
+
+        $remiseFidelite = Tarif::remiseFidelite(
+            $nbSejoursTermines,
+            $hauteSaison
+        );
+
+        $remise = Tarif::meilleureRemise(
+            $remiseDuree,
+            $remiseFidelite,
+            $sousTotal
+        );
 
         $montantRemise = $remise['montant'];
-
         $net = $sousTotal - $montantRemise;
 
-        $taxe = Tarif::calculerTaxe($nbAdultes, $nbNuits);
+        $taxe = Tarif::calculerTaxe(
+            (int) $d['adultes'],
+            $nbNuits
+        );
 
         $total = $net + $taxe;
 
-        $acompte = Tarif::calculerAcompte($net,$arrivee,$dateDuJour);
-        
+        $acompte = Tarif::calculerAcompte(
+            $net,
+            $d['arrivee'],
+            $jour
+        );
+
         $lignes = [
             ['Sous-total', $sousTotal],
             ['Remise (' . $remise['type'] . ')', -$montantRemise],
@@ -59,14 +113,13 @@ final class Devis
 
         return [
             'reservable' => true,
-            'errors' => [],
+            'erreurs' => [],
             'detail' => $detail,
             'lignes' => $lignes,
-
             'nbNuits' => $nbNuits,
             'dureeMinimale' => $dureeMinimale,
             'hauteSaison' => $hauteSaison,
-
+            'nbSejoursTermines' => $nbSejoursTermines,
             'sousTotal' => $sousTotal,
             'remise' => $remise,
             'net' => $net,
