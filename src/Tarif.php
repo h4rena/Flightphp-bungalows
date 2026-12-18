@@ -138,5 +138,12 @@ final class Tarif
     ];
     }
 
+    public static function calculerTaxe(int $nbAdultes, int $nbNuits): int
+    {
+        $nuitsTaxables = min($nbNuits, 7);
+
+        return $nbAdultes * $nuitsTaxables * 2000;
+    }
+
     
 }
