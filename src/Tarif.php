@@ -102,5 +102,21 @@ final class Tarif
         return 0;
     }
 
-    
+    public static function remiseFidelite( int $nbSejoursTermines,bool $hauteSaison): int {
+        
+        if ($hauteSaison) {
+            return 0;
+        }
+
+        if ($nbSejoursTermines >= 5) {
+            return 8;
+        }
+
+        if ($nbSejoursTermines >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+
 }
