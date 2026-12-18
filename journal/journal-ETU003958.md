@@ -22,6 +22,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 13h30| 2 | creation fonction si Weekend | `5d8f7a8` |Vendredi : true ; samedi : true ; dimanche : false | Détection des nuits majorées |
 | 3 | 18/12 13h50| 2 | creation fonction prixNuit | `5d8f7a8` | Base 180 000 Ar, vendredi en basse saison : 216 000 Ar | Application des coefficients saison et week-end |
 | 4 | 18/12 14h00| 2 | creation fonction detailNuits | `5d8f7a8` | Vanille, 04/02 au 07/02 : 3 nuits, sous-total 612 000 Ar | Détail des nuits et calcul du sous-total |
+| 5 | 18/12 14h20| 2 | creation de dureeMinimale | `6aa95be` | Basse saison : 1 ; haute saison : 3 ; Noël : 5 | Détermination de la durée minimale |
+| 6 | 18/12 14h25| 2 | creation de remiseDuree | `ffdf79d` | 6 nuits : 0 % ; 7 nuits : 10 % ; 14 nuits : 15 % | Remise pour séjour longue durée |
+| 7 | 18/12 14h35| 2 | creation de remiseFidelite | `99fe7ab` | 1 séjour : 0 % ; 3 séjours : 5 % ; 6 séjours : 8 % ; haute saison : 0 % | Remise fidélité |
+| 8 | 18/12 14h45| 2 | creation de meilleureRemise | `0509db3` | R8 : 10 %, R9 : 5 % ; remise retenue : 180 000 Ar sur 1 800 000 Ar | Remises non cumulables ; priorité à la longue durée en cas d'égalité |
+| 9 | 18/12 14h50| 2 | creation de calculerTaxe | `f743dff` | 2 adultes, 10 nuits : 28 000 Ar | Taxe limitée aux 7 premières nuits |
+| 10 | 18/12 14h56| 2 | creation de calculerAcompte | `bc91cc5` | Net 1 198 800 Ar ; arrivée dans 7 jours : 360 000 Ar ; dans 6 jours : 1 198 800 Ar | Acompte de 30 % ou totalité selon la date d'arrivée |
 
 ## Relectures croisées
 
