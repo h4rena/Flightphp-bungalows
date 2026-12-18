@@ -6,6 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Verificateur;
+use Bungalows\Devis;
+use Bungalows\Reservation;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -57,30 +60,60 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
- Flight::route('POST /devis', function(){
+
+Flight::route('POST /devis', function () {
     $d = demande();
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $erreurs = Verificateur::erreurs($db, $d, $jour);
-
-    if ($erreurs !== []) {
-        page(['saisie' => $d,
-        'jour' => $jour,
-        'resultat' => ['erreurs' => $erreurs]]);
-        return;
-    }
+    $resultat = Devis::calculer($db, $d, $jour);
 
     page([
         'saisie' => $d,
         'jour' => $jour,
-        'resultat' => [
-            'lignes' => [['Statut', 'Demande acceptable']],
-            'reservable' => false, // passer à true au niveau 2/3 quand /reserver existe
-        ],
+        'resultat' => $resultat,
     ]);
+});
 
- });
 //  Flight::route('POST /reserver', reserver());
+
+    Flight::route('POST /reserver', function (): void {
+        $d = demande();
+        $jour = jourDuFormulaire();
+
+        try {
+            $r = Reservation::reserver(Base::ouvrir(), $d, $jour);
+            $ar = fn (int $n): string => number_format($n, 0, ',', ' ') . ' Ar';
+            page([
+                'saisie' => $d,
+                'jour' => $jour,
+                'message' => [
+                    'type' => 'ok',
+                    'texte' => "Réservation n°{$r['id']} enregistrée. Acompte versé : " . $ar($r['acompte']) . '.',
+                ],
+            ]);
+        } catch (Throwable $e) {
+            page([
+                'saisie' => $d,
+                'jour' => $jour,
+                'message' => ['type' => 'erreur', 'texte' => $e->getMessage()],
+            ]);
+        }
+    });
 //  Flight::route('POST /annuler/@id', annuler());
+
+    Flight::route('POST /annuler/@id', function (string $id): void {
+        $jour = jourDuFormulaire();
+
+        try {
+            $message = Annulation::executer(Base::ouvrir(), (int) $id, $jour);
+            page(['jour' => $jour, 'message' => $message]);
+        } catch (Throwable $e) {
+            page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => $e->getMessage()]]);
+        }
+    });
+
+
+
+
 Flight::start();
