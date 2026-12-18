@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Verificateur;
+use Bungalows\Devis;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -57,30 +58,21 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
- Flight::route('POST /devis', function(){
+
+Flight::route('POST /devis', function () {
     $d = demande();
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $erreurs = Verificateur::erreurs($db, $d, $jour);
-
-    if ($erreurs !== []) {
-        page(['saisie' => $d,
-        'jour' => $jour,
-        'resultat' => ['erreurs' => $erreurs]]);
-        return;
-    }
+    $resultat = Devis::calculer($db, $d, $jour);
 
     page([
         'saisie' => $d,
         'jour' => $jour,
-        'resultat' => [
-            'lignes' => [['Statut', 'Demande acceptable']],
-            'reservable' => false, // passer à true au niveau 2/3 quand /reserver existe
-        ],
+        'resultat' => $resultat,
     ]);
+});
 
- });
 //  Flight::route('POST /reserver', reserver());
 //  Flight::route('POST /annuler/@id', annuler());
 Flight::start();
