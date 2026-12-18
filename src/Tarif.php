@@ -145,5 +145,20 @@ final class Tarif
         return $nbAdultes * $nuitsTaxables * 2000;
     }
 
-    
+    public static function calculerAcompte(int $net,string $arrivee,string $dateDuJour): int {
+        $dateArrivee = Dates::lire($arrivee);
+        $aujourdHui = Dates::lire($dateDuJour);
+
+        $joursAvantArrivee = (int) $aujourdHui
+            ->diff($dateArrivee)
+            ->format('%r%a');
+
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        $acompte30 = intdiv($net * 30 + 99999, 100000) * 1000;
+
+        return min($acompte30, $net);
+    }
 }
