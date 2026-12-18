@@ -24,7 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 13h 37 | 1 | R3 | `eeda524` | mettre 1 adulte et 4 enfant sur un bungalow de capacite 2: capacite depasse | |
 | 5 | 18/12 13h 38 | 1 | R4 | `eeda524` | mettre adulte sur 0: il faut au moins un adultes, mettre la date de depart a 24 fevrier 2027: 30 nuit maximum | |
 | 6 | 18/12 13h 54 | 1 | R4 | `14684d4` | mettre la date au 17: la date d'arriver ne doit pas etre dans le passer | |
-| 7 | 18/12 14h 12 | 1 | R2 | `14684d4` | mettre la date arriver sur 14/01/2027 sur lr bungalow ylang: reservation indisponnible sur cette periode | |
+| 7 | 18/12 14h 12 | 1 | R2 | `0337ccd` | mettre la date arriver sur 14/01/2027 sur lr bungalow ylang: reservation indisponnible sur cette periode | |
 
 ## Relectures croisées
 
