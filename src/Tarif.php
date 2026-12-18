@@ -1,0 +1,72 @@
+<?php 
+
+namespace Bungalows;
+
+final class Tarif
+{
+    public static function coefficientSaison(string $date): int 
+    {
+        $moisJour = substr($date, 5); // MM-DD
+
+        // Haute saison
+        if (
+            ($moisJour >= '07-15' && $moisJour <= '09-15') ||
+            ($moisJour >= '12-15' || $moisJour <= '01-05')
+        ) {
+            return 150;
+        }
+
+        // Moyenne saison
+        if (
+            ($moisJour >= '05-01' && $moisJour <= '07-14') ||
+            ($moisJour >= '09-16' && $moisJour <= '11-30')
+        ) {
+            return 120;
+        }
+
+        // Basse saison
+        return 100;
+    }
+
+    public static function estHauteSaison(string $nuit): bool {
+        return self::coefficientSaison($nuit) === 150;
+    }
+
+    public static function estWeekend(string $nuit): bool {
+        $jourSemaine = (int)Dates::lire($nuit)->format('N');
+        return $jourSemaine === 5 || $jourSemaine === 6;
+    }
+
+    public static function prixNuit(int $prixBase, string $nuit): int {
+        $saison = self::coefficientSaison($nuit);
+        $weekend = self::estWeekend($nuit) ? 120 : 100;
+
+        return intdiv($prixBase* $saison * $weekend +5000, 10000);
+    }
+
+    public static function detailNuits(int $prixBase,string $arrivee, string $depart): array {
+        
+        $detail = [];
+        $sousTotal = 0;
+        $hauteSaison = false;
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit){
+
+        $prix = self::prixNuit($prixBase, $nuit);
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+            if (self::estHauteSaison($nuit)) {
+                $hauteSaison = true;
+            }
+        }
+
+        return [
+            'detail' => $detail,
+            'sousTotal' => $sousTotal,
+            'nbNuits' => count($detail),
+            'hauteSaison' => $hauteSaison,
+        ];       
+    
+    }
+    
+}
