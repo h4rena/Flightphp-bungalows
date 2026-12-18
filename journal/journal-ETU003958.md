@@ -36,9 +36,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `5ff00a8` | À signaler au binôme : `ecartJours()` est appelé avant le contrôle des dates invalides; une date incorrecte peut donc provoquer une erreur au lieu d'afficher le refus prévu. | À confirmer après retour du binôme |
+| 3 | `498573f`, `5ff00a8` | Le contrôle de disponibilité est refait après `BEGIN IMMEDIATE` et avant l'insertion; l'annulation conserve la réservation et passe son statut à `ANNULEE`. | Aucune correction relevée |
 
 ## Étiquettes de fin de niveau posées par moi
 
