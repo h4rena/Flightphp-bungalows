@@ -161,4 +161,16 @@ final class Tarif
 
         return min($acompte30, $net);
     }
+    
+     public static function sejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $st = $db->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE statut = 'CONFIRMEE'
+               AND depart <= :jour
+               AND lower(trim(email)) = lower(trim(:email))"
+        );
+        $st->execute(['jour' => $jour, 'email' => $email]);
+        return (int) $st->fetchColumn();
+    }
 }
