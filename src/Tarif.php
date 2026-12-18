@@ -103,7 +103,7 @@ final class Tarif
     }
 
     public static function remiseFidelite( int $nbSejoursTermines,bool $hauteSaison): int {
-        
+
         if ($hauteSaison) {
             return 0;
         }
@@ -119,4 +119,24 @@ final class Tarif
         return 0;
     }
 
+    public static function meilleureRemise( int $remiseDuree,int $remiseFidelite,int $sousTotal): array {
+
+    if ($remiseDuree >= $remiseFidelite) {
+        $pourcentage = $remiseDuree;
+        $type = 'longue durée';
+    } else {
+        $pourcentage = $remiseFidelite;
+        $type = 'fidélité';
+    }
+
+    $montant = intdiv($sousTotal * $pourcentage + 50, 100);
+
+    return [
+        'pourcentage' => $pourcentage,
+        'type' => $type,
+        'montant' => $montant,
+    ];
+    }
+
+    
 }
