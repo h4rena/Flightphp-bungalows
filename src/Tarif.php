@@ -88,4 +88,19 @@ final class Tarif
 
         return 1;
     }
+
+    public static function remiseDuree(int $nbNuits): int
+    {
+        if ($nbNuits >= 14) {
+            return 15;
+        }
+
+        if ($nbNuits >= 7) {
+            return 10;
+        }
+
+        return 0;
+    }
+
+    
 }
