@@ -68,5 +68,24 @@ final class Tarif
         ];       
     
     }
-    
+
+    public static function dureeMinimale(array $nuits): int
+    {
+        foreach ($nuits as $nuit) {
+            $moisJour = substr($nuit, 5);
+
+            // Periode speciale : Noël et Nouvel An
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+                return 5;
+            }
+        }
+
+        foreach ($nuits as $nuit) {
+            if (self::estHauteSaison($nuit)) {
+                return 3;
+            }
+        }
+
+        return 1;
+    }
 }

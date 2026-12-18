@@ -17,10 +17,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 0 | 18/12 13h00 | 2 | creation fonction Coefficient de saison | `5d8f7a8` | 	15/07 : 150 ; 05/05 : 120 ; 10/02 : 100 | Coefficients saisonniers R5 |
+| 1 | 18/12 13h20| 2 | creation fonction si HauteSaison | `5d8f7a8` | 20/07 : true ; 10/02 : false | Détection de la haute saison |
+| 2 | 18/12 13h30| 2 | creation fonction si Weekend | `5d8f7a8` |Vendredi : true ; samedi : true ; dimanche : false | Détection des nuits majorées |
+| 3 | 18/12 13h50| 2 | creation fonction prixNuit | `5d8f7a8` | Base 180 000 Ar, vendredi en basse saison : 216 000 Ar | Application des coefficients saison et week-end |
+| 4 | 18/12 14h00| 2 | creation fonction detailNuits | `5d8f7a8` | Vanille, 04/02 au 07/02 : 3 nuits, sous-total 612 000 Ar | Détail des nuits et calcul du sous-total |
 
 ## Relectures croisées
 
