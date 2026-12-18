@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAKOTOARISON Harena
+**Numéro étudiant :** ETU3958
+**Binôme avec :** ANDRIAMAHAZOSON Obadia Fifaliana (ETU3945)
 
 ## Mode d'emploi
 
@@ -28,6 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12 14h45| 2 | creation de meilleureRemise | `0509db3` | R8 : 10 %, R9 : 5 % ; remise retenue : 180 000 Ar sur 1 800 000 Ar | Remises non cumulables ; priorité à la longue durée en cas d'égalité |
 | 9 | 18/12 14h50| 2 | creation de calculerTaxe | `f743dff` | 2 adultes, 10 nuits : 28 000 Ar | Taxe limitée aux 7 premières nuits |
 | 10 | 18/12 14h56| 2 | creation de calculerAcompte | `bc91cc5` | Net 1 198 800 Ar ; arrivée dans 7 jours : 360 000 Ar ; dans 6 jours : 1 198 800 Ar | Acompte de 30 % ou totalité selon la date d'arrivée |
+| 10 | 18/12 15h36| 2 | creation et integration de Devis.php dans index.php | `2d97def` | Séjour du 04/02 au 11/02/2027 : 7 nuits, sous-total 1 332 000 Ar, net 1 198 800 Ar, taxe 28 000 Ar | Centralisation des vérifications et calculs du devis |
 
 ## Relectures croisées
 
@@ -43,6 +44,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | - |
+| 2 | `niveau-2` | 33ae304109e3853ba74cc92e8872bf80afbc07ec |
+| 3 | `niveau-3` | - |
