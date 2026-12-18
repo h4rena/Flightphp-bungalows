@@ -56,5 +56,7 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
-
+ Flight::route('POST /devis', devis());
+ Flight::route('POST /reserver', reserver());
+ Flight::route('POST /annuler/@id', annuler());
 Flight::start();
