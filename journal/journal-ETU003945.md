@@ -25,6 +25,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 13h 38 | 1 | R4 | `eeda524` | mettre adulte sur 0: il faut au moins un adultes, mettre la date de depart a 24 fevrier 2027: 30 nuit maximum | |
 | 6 | 18/12 13h 54 | 1 | R4 | `14684d4` | mettre la date au 17: la date d'arriver ne doit pas etre dans le passer | |
 | 7 | 18/12 14h 12 | 1 | R2 | `0337ccd` | mettre la date arriver sur 14/01/2027 sur lr bungalow ylang: reservation indisponnible sur cette periode | |
+| 8 | 18/12 14h 31 | 1 | R2 | `0337ccd` | Ylang 13 → 15/01/2027 : refus, nuit 13 avec Rakoto et nuit 14 avec Rasoa  | |
+| 9 | 18/12 15h 15 | 15 | R2 | `5ff00a8` | INSERT avec `net`, `taxe`, `verse` et statut `CONFIRMEE` | L'acompte devient la somme versée |
+| 10 | 18/12 15h 18 | 1 | R2 | `5ff00a8` | `BEGIN IMMEDIATE` puis `COMMIT`/`ROLLBACK` ; 2ᵉ demande refusée | |
+| 11 | 18/12 14h 22 | 1 | R2 | `5ff00a8` |  Re-contrôle disponibilité dans la transaction ; Ylang 16 → 18/01 accepté, 14 → 16 refusé | |
+
 
 ## Relectures croisées
 
